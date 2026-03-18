@@ -1,0 +1,14 @@
+{
+  "services": {
+    "LaunchPage": {
+      "adapter": {
+        "config": {}
+      }
+    },
+    "ClientSideTargetResolution": {
+      "adapter": {
+        "config": {}
+      }
+    }
+  }
+}

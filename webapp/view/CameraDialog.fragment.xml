@@ -1,0 +1,47 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml">
+
+    <Dialog title="Camera" contentWidth="350px">
+
+        <content>
+            <VBox alignItems="Center">
+
+                <html:video
+                    id="cameraVideo"
+                    width="300"
+                    height="200"
+                    autoplay="true"/>
+
+                <html:canvas
+                    id="photoCanvas"
+                    width="300"
+                    height="200"
+                    style="display:none"/>
+
+            </VBox>
+        </content>
+
+        <buttons>
+
+            <Button
+                text="Take Photo"
+                icon="sap-icon://camera"
+                press="onTakePhoto"/>
+
+            <Button
+                text="OK"
+                type="Accept"
+                press="onCameraOk"/>
+
+            <Button
+                text="Cancel"
+                type="Reject"
+                press="onCameraCancel"/>
+
+        </buttons>
+
+    </Dialog>
+
+</core:FragmentDefinition>

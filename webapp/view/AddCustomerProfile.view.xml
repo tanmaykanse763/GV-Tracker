@@ -1,0 +1,106 @@
+<mvc:View
+    controllerName="gvtracker.controller.AddCustomerProfile"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Page title="Gift Voucher Tracker - Add Customer Profile">
+
+        <content>
+
+            <VBox class="sapUiMediumMargin">
+
+                <Panel width="50%" headerText="Add Customer Profile">
+
+                    <f:SimpleForm
+                        editable="true"
+                        layout="ResponsiveGridLayout"
+                        labelSpanL="4"
+                        columnsL="1"
+                        columnsM="1">
+
+                    
+                        <Label text="Customer Title"/>
+
+                        <Select
+                            id="custTitle"
+                            items="{/Salutations}">
+
+                            <items>
+                                <core:Item
+                                    key="{code}"
+                                    text="{name}" />
+                            </items>
+
+                        </Select>
+
+                
+                        <Label text="Customer Name" required="true"/>
+
+                        <Input
+                            id="custName"
+                            placeholder="Enter Customer Name"/>
+
+                    
+                        <Label text="Customer Email"/>
+
+                        <Input
+                            id="custEmail"
+                            type="Email"
+                            liveChange="onEmailValidate"
+                            placeholder="Enter Email"/>
+
+            
+                        <Label text="Mobile Country Code"/>
+
+                        <Select
+                            id="countryCode"
+                            items="{/CountryCodes}">
+
+                            <items>
+                                <core:Item
+                                    key="{code}"
+                                    text="{code}"/>
+                            </items>
+
+                        </Select>
+
+                    
+                        <Label text="Cust.Mobile Number" required="true"/>
+
+                        <Input
+                            id="custMobile"
+                            placeholder="Enter Mobile Number"
+                            type="Number"
+                            maxLength="10"
+                            liveChange="onMobileValidate"/>
+
+                    </f:SimpleForm>
+
+    
+                    <HBox
+                        justifyContent="Center"
+                        class="sapUiMediumMarginTop">
+
+                        <Button
+                            text="CANCEL"
+                            press="onCancel"
+                            class="sapUiSmallMarginEnd"/>
+
+                        <Button
+                            text="ADD CUSTOMER"
+                            type="Emphasized"
+                            press="onAddCustomer"/>
+
+                    </HBox>
+
+                </Panel>
+
+            </VBox>
+
+        </content>
+
+    </Page>
+
+</mvc:View>

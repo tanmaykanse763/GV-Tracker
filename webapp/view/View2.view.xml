@@ -1,0 +1,243 @@
+<mvc:View
+    controllerName="gvtracker.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:step="sap.m">
+
+    <Page
+        title="Gift Voucher Tracker-Gift Issue to Customer Activity - CREATE Screen">
+
+        <content>
+
+            <VBox class="sapUiMediumMargin">
+
+                <HBox justifyContent="SpaceBetween">
+
+                    <VBox width="25%">
+                        <Label text="Shopping Mall:"/>
+                        <Text text="8208"/>
+                    </VBox>
+
+                    <VBox width="25%">
+                        <Label text="Customer Type:"/>
+                        <Select width="100%">
+                            <items>
+                                <core:Item key="1" text="Contract Employee"/>
+                                <core:Item key="2" text="External Employee"/>
+                                <core:Item key="3" text="Mall Customer"/>
+                            </items>
+                        </Select>
+                    </VBox>
+
+                    <VBox width="25%" class="sapUiSmallMarginBegin">
+                        <Label text="Employee ID / Name:"/>
+                        <Input value="102312"/>
+                    </VBox>
+
+                    <VBox width="22%" class="sapUiMediumMarginBegin">
+                        <Label text="GVR Date:"/>
+                        <Text text="09/03/2026"/>
+                    </VBox>
+
+                </HBox>
+
+
+                <HBox justifyContent="SpaceBetween" class="sapUiSmallMarginTop">
+
+                    <VBox width="25%">
+                        <Label text="Total Assign Items Value:"/>
+                        <Text id="totalAssignValue" text="0"/>
+                    </VBox>
+
+                    <VBox width="25%">
+                        <Label text="Customer Mobile:" required="true"/>
+
+                        <Input
+                            id="mobileInput"
+                            placeholder="Enter mobile"
+                            focus="onMobileFocus"
+                            editable="true"
+                            maxLength="10"
+                            liveChange="onMobileTyping"
+                            showValueHelp="true"
+                            valueHelpRequest="onMobileCheck"
+                            width="100%"/>
+                    </VBox>
+
+                    <VBox width="25%" class="sapUiSmallMarginBegin">
+                        <Label text="Campaign:" required="true"/>
+
+                        <Input
+                            id="campaignInput"
+                            showValueHelp="true"
+                            valueHelpRequest=".onOpenCampaignDialog"
+                            placeholder="Select Campaign"
+                            width="100%"/>
+                    </VBox>
+
+                    <VBox width="25%" alignItems="Center">
+
+                        <Button
+                            id="addCustomerProfileBtn"
+                            text="Add Customer Profile"
+                            width="180%"
+                            enabled="true"
+                            class="sapUiMediumMarginBottom"
+                            press="onOpenAddCustomer"/>
+
+                        <Button
+                            id="addCustomerBillBtn"
+                            text="Add Customer Bill Info"
+                            width="170%"
+                            enabled="false"
+                            class="sapUiSmallMarginBottom"
+                            press="onOpenCustomerBill"/>
+
+                    </VBox>
+
+                </HBox>
+
+
+                <VBox class="sapUiSmallMarginTop">
+
+                    <Label text="Comments"/>
+
+                    <TextArea
+                        width="100%"
+                        height="40px"/>
+
+                </VBox>
+
+
+                <VBox class="sapUiMediumMarginTop">
+
+                    <HBox justifyContent="SpaceBetween" alignItems="Center">
+
+                        <Title
+                            text="Gift Item Details for Customer Issue"
+                            level="H4"/>
+
+                        <SearchField
+                            width="250px"
+                            placeholder="Search"
+                            liveChange="onSearchGift"/>
+
+                    </HBox>
+
+                    <Table
+                        id="giftTable"
+                        inset="false"
+                        growing="true"
+                        growingThreshold="20"
+                        growingScrollToLoad="true"
+                        items="{/GiftVoucherSet}">
+
+                        <columns>
+
+                            <Column width="3rem">
+                                <Text text=""/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Material Name"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Description"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Stock Qty"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Price"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Issue Qty"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Coupon"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Brand"/>
+                            </Column>
+
+                            <Column>
+                                <Text text="Expiry Date"/>
+                            </Column>
+
+                        </columns>
+
+
+                        <items>
+
+                            <ColumnListItem>
+
+                                <cells>
+
+                                    <CheckBox select="onItemSelect"/>
+
+                                    <Text text="{material}"/>
+
+                                    <Text text="{descr}"/>
+
+                                    <Text text="{stock}"/>
+
+                                    <Text text="{price}"/>
+
+                                    
+                                    <StepInput
+                                        value="1"
+                                        min="1"
+                                        step="1"
+                                        width="120px"
+                                        change="onIssueQtyChange"/>
+
+                                    <Text text="{coupon}"/>
+
+                                    <Text text="{brand}"/>
+
+                                    <Text text="{expDate}"/>
+
+                                </cells>
+
+                            </ColumnListItem>
+
+                        </items>
+
+                    </Table>
+
+                </VBox>
+
+            </VBox>
+
+        </content>
+
+
+        <footer>
+
+            <Toolbar>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Cancel"
+                    press="onCancel"/>
+
+                <Button
+                    text="Submit"
+                    type="Emphasized"
+                    press="onSubmit"/>
+
+            </Toolbar>
+
+        </footer>
+
+    </Page>
+
+</mvc:View>

@@ -1,0 +1,112 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="customerMobileDialog"
+        title="Select: Mobile No"
+        contentWidth="900px"
+        contentHeight="500px"
+        draggable="true"
+        resizable="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+                    
+                    <SearchField
+                        width="200%"
+                        placeholder="search"
+                        liveChange="onSearchCustomer"/>
+
+                    
+                    <HBox alignItems="Center">
+                        <Button
+                            text="Go"
+                            type="Emphasized"
+                            class="sapUiTinyMarginEnd"
+                            press="onGoPress"/>
+
+                        <Link
+                            text="Hide Filters"
+                            press="onHideFilters"/>
+                    </HBox>
+                </HBox>
+
+                <HBox
+                    class="sapUiSmallMarginTop"
+                    justifyContent="SpaceBetween">
+
+                    <VBox width="45%">
+                        <Label text="Mobile Number:" />
+                        <Input 
+                            showValueHelp="true" />
+                    </VBox>
+
+                    <VBox width="45%">
+                        <Label text="Customer Email:" />
+                        <Input 
+                            showValueHelp="true" />
+                    </VBox>
+                </HBox>
+
+                <HBox class="sapUiSmallMarginTop">
+                    <VBox width="45%">
+                        <Label text="Customer Name:" />
+                        <Input 
+                            showValueHelp="true" />
+                    </VBox>
+                </HBox>
+
+                <Title
+                    text="Items"
+                    level="H5"
+                    class="sapUiMediumMarginTop"/>
+
+                <Table
+                    id="mobileInput"
+                    width="100%"
+                    growing="true"
+                    growingThreshold="10"
+                    items="{/CustomerSet}">
+                    <columns>
+                        <Column>
+                            <Text text="Mobile Number" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Customer Name" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Customer Email" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem 
+                               type="Active"
+                               press=".onSelectCustomer">
+                            <cells>
+                                <Text text="{phone}" />
+
+                                <Text text="{name}" />
+
+                                <Text text="{email}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <buttons>
+            <Button
+                text="Cancel"
+                press="onCloseCustomerDialog"/>      
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

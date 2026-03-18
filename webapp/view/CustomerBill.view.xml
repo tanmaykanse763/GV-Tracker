@@ -1,0 +1,189 @@
+<mvc:View
+    controllerName="gvtracker.controller.CustomerBill"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:unified="sap.ui.unified"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+>
+    <Page title="Gift Voucher Tracker - Customer Purchase Bill Details">
+        <content>
+            <VBox
+                class="sapUiSmallMarginBottom"
+                width="100%">
+        
+                <HBox
+                    class="sapUiSmallMargin"
+                    alignItems="Center">
+                    <Label
+                        text="Customer Mobile:"
+                        width="180px"
+                    />
+
+                    <Input
+                        id="mobileInput"
+                        placeholder="Enter Mobile Number"
+                        width="230px"
+                    />
+                </HBox>
+
+
+                <HBox
+                    class="sapUiSmallMarginBottom"
+                    alignItems="Center"
+                >
+                    <Label
+                        text="Total Customer Bill Value:"
+                        width="200px"
+                    />
+
+                    <Input
+                        value="{localModel>/totalValue}"
+                        editable="false"
+                        width="230px"
+                    />
+                </HBox>
+
+        
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiMediumMarginTop sapUiSmallMarginBottom"
+                >
+                    <Title
+                        text="Customer Purchase Bill Details"
+                        level="H4"
+                    />
+
+                    <HBox>
+                        <Button
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press="onAddRow"
+                        />
+
+                        <Button
+                            icon="sap-icon://delete"
+                            class="sapUiTinyMarginBegin"
+                            press="onDeleteRow"
+                        />
+                    </HBox>
+                </HBox>
+
+
+        
+                <Table
+                    id="billTable"
+                    mode="SingleSelectLeft"
+                    items="{localModel>/bills}"
+                    inset="false"
+                    width="100%"
+                >
+                    <columns>
+                        <Column width="80px">
+                            <Text text="Sr No" />
+                        </Column>
+
+                        <Column width="200px">
+                            <Text text="Bill No" />
+                        </Column>
+
+                        <Column width="200px">
+                            <Text text="Bill Value" />
+                        </Column>
+
+                        <Column
+                            width="150px"
+                            hAlign="Center"
+                        >
+                            <Text text="Camera" />
+                        </Column>
+
+                        <Column
+                            width="150px"
+                            hAlign="Center"
+                        >
+                            <Text text="Upload" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{localModel>srno}" />
+
+                                <Input
+                                    value="{localModel>billNo}"
+                                    width="100%"
+                                />
+
+                                <Input
+                                    value="{localModel>billValue}"
+                                    type="Number"
+                                    liveChange="onBillValueChange"
+                                    width="100%"
+                                />
+
+                                <Button
+                                    text="Camera"
+                                    icon="sap-icon://camera"
+                                    type="Emphasized"
+                                    press="onOpenCamera"
+                                />
+                            
+                            <unified:FileUploader
+                                     width="120px"
+                                     change="onFileSelected"
+                            />
+                            
+                                <Button
+                                    text="Upload"
+                                    icon="sap-icon://upload"
+                                    press="onUploadPhoto"
+                                />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+                
+                <VBox
+                    width="100%"
+                    alignItems="Center"
+                    class="sapUiMediumMarginTop"
+>
+                    <Text
+                        text="Uploaded Photo"
+                        class="sapUiSmallMarginBottom"
+                    />
+
+                    <Image
+                        src="{localModel>/uploadedPhoto}"
+                        width="200px"
+                        height="200px"
+                        decorative="false"
+                        densityAware="false"
+                    />
+                </VBox>
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+
+                <Button
+                    text="Cancel"
+                    type="Reject"
+                    press="onCancel"
+                />
+
+                <Button
+                    text="Submit"
+                    type="Accept"
+                    press="onSubmit"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

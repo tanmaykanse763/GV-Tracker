@@ -1,0 +1,286 @@
+<mvc:View
+    controllerName="gvtracker.controller.Replacement"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    displayBlock="true"
+>
+    <Page
+        title="Gift Voucher Tracker - Gift Issue to Customer Activity - CREATE Screen"
+    >
+        <content>
+            
+            <l:Grid
+                defaultSpan="XL3 L3 M6 S12"
+                hSpacing="2"
+                vSpacing="1"
+                containerQuery="true"
+                class="sapUiSmallMargin">
+
+                <VBox width="100%">
+                    <Label text="Employee ID / Name :" />
+                    <Input
+                        value="102312"
+                        editable="false"
+                    />
+                </VBox>
+
+                <VBox width="100%">
+                    <Label
+                        text="Customer Mobile :"
+                        required="true"/>
+
+                    <Input
+                        id="mobileInput"
+                        placeholder="Enter Mobile Number"
+                        required="true"
+                        showValueHelp="true"
+                        valueHelpIconSrc="sap-icon://value-help"
+                        valueHelpRequest=".onCustomerValueHelp"/>
+                        
+                </VBox>
+
+                <VBox width="100%">
+                    <Label text="Shopping Mall :" />
+                    <Text text="8208" />
+                </VBox>
+
+                <VBox width="100%">
+                    <Label text="GVR Date :" />
+                    <Text text="16/03/2026" />
+                </VBox>
+            </l:Grid>
+
+          
+
+            <VBox class="sapUiSmallMarginBegin sapUiSmallMarginTop">
+                <Text
+                    id="totalAssignValue"
+                    text="Total Assign Items Value : 0"
+                />
+
+                <Text text="Total Return Items Value : 0" />
+            </VBox>
+
+           
+
+            <IconTabBar
+                expandable="false"
+                class="sapUiResponsiveContentPadding"
+            >
+                <items>
+              
+
+                    <IconTabFilter text="Gifts Assigned to Customer">
+                        <VBox>
+                            <Toolbar>
+                                <Title text="Gifts Assigned to Customer" />
+
+                                <ToolbarSpacer />
+
+                                <Link text="Collapse all" />
+                                <Link text="Collapse selection" />
+                                <Link text="Expand first level" />
+                                <Link text="Expand selection" />
+                            </Toolbar>
+
+                            <Table
+                                id="assignedTable"
+                                width="100%"
+                                growing="true"
+                                growingThreshold="10"
+                                items="{replacementModel>/assignGiftVouchers}"
+                            >
+                                <columns>
+                                    <Column>
+                                        <Text text="GVR Number" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Campaign" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Issue Date" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Coupon" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Material Name" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Description" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Brand" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Price" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Issue Qty" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Return Qty" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Expiry Date" />
+                                    </Column>
+                                    <Column>
+                                        <Text text="Total Gift Items Value" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text
+                                                text="{replacementModel>gvr_no}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>campaign_name}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>issueDate}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>coupon}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>material}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>descr}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>brand}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>price}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>issue_quantity}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>return_quantity}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>expDate}"
+                                            />
+                                            <Text
+                                                text="{replacementModel>total_amount}"
+                                            />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </IconTabFilter>
+
+                    
+
+                    <IconTabFilter text="Gift Item Details for Customer Issue">
+                        <VBox>
+                            <Toolbar>
+                                <ToolbarSpacer />
+
+                                <SearchField
+                                    width="250px"
+                                    placeholder="Search"
+                                    search=".onSearch"
+                                />
+                            </Toolbar>
+
+                            <Table
+                                id="giftTable"
+                                width="100%"
+                                mode="MultiSelect"
+                                selectionChange=".onItemSelect"
+                                items="{/GiftVoucherSet}"
+                            >
+                                <columns>
+                                    <Column width="150px">
+                                        <Text text="Material Name" />
+                                    </Column>
+                                    <Column width="200px">
+                                        <Text text="Description" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="Stock Qty" />
+                                    </Column>
+                                    <Column width="100px">
+                                        <Text text="Price" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Issue Qty" />
+                                    </Column>
+                                    <Column width="150px">
+                                        <Text text="Coupon" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Brand" />
+                                    </Column>
+                                    <Column width="120px">
+                                        <Text text="Expiry Date" />
+                                    </Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{material}" />
+                                            <Text text="{descr}" />
+                                            <Text text="{stock}" />
+                                            <Text text="{price}" />
+
+                                            <StepInput
+                                                value="{issueQty}"
+                                                min="1"
+                                                width="120px"
+                                                change=".onQtyChange"
+                                            />
+
+                                            <Text text="{coupon}" />
+                                            <Text text="{brand}" />
+                                            <Text text="{expDate}" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </VBox>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+
+           
+
+            <VBox class="sapUiMediumMarginTop sapUiMediumMarginBegin">
+                <Label text="Comments:" />
+
+                <TextArea
+                    width="100%"
+                    rows="3"
+                />
+            </VBox>
+        </content>
+
+        
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+
+                <Button
+                    text="Cancel"
+                    type="Transparent"
+                    press=".onCancel"
+                />
+
+                <Button
+                    text="Submit"
+                    type="Emphasized"
+                    press=".onSubmit"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

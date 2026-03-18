@@ -1,0 +1,72 @@
+<mvc:View
+    controllerName="gvtracker.controller.BillDetails"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page
+        title="Gift Voucher Tracker - Customer Purchase Bill Details"
+        showNavButton="true"
+        navButtonPress="onBack">
+
+        <headerContent>
+            <Button text="Home" press="onHome"/>
+        </headerContent>
+
+        <content>
+
+            
+            <Panel class="sapUiSmallMargin sapUiResponsiveMargin">
+
+    <VBox width="100%">
+
+
+        <HBox alignItems="Center" justifyContent="Start" class="sapUiSmallMarginBottom">
+            <Label text="GVR Number :" width="200px"/>
+            <Input
+                value="{/GvNo}"
+                editable="false"
+                width="250px"/>
+        </HBox>
+
+        
+        <HBox alignItems="Center" justifyContent="Start">
+            <Label text="Total Customer Bill Value :" width="200px"/>
+            <Input
+                value="{/Total}"
+                editable="false"
+                width="250px"/>
+        </HBox>
+
+    </VBox>
+
+</Panel>
+
+        
+            <Title
+                text="Customer Purchase Bill Details"
+                class="sapUiSmallMargin"/>
+
+            <Table items="{/BillSet}">
+
+                <columns>
+                    <Column><Text text="Sr.No"/></Column>
+                    <Column><Text text="Bill No"/></Column>
+                    <Column><Text text="Bill Value"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{Sr_no}"/>
+                            <Text text="{b_no}"/>
+                            <Text text="{b_amount}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+</mvc:View>

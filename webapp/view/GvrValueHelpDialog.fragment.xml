@@ -1,0 +1,127 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        title="Select: GVR Number"
+        contentWidth="900px"
+        contentHeight="550px"
+        draggable="true"
+        resizable="true">
+
+        <content>
+
+            <VBox class="sapUiMediumMargin">
+
+                
+                <HBox
+                    alignItems="Center"
+                    class="sapUiSmallMarginBottom">
+
+                    <SearchField
+                        width="550px"
+                        placeholder="Search"
+                        liveChange=".onGvrSearch" />
+
+                    <Button
+                        text="Go"
+                        type="Emphasized"
+                        class="sapUiSmallMarginBegin"
+                        press=".onGoPress"/>
+
+                </HBox>
+
+             
+                <HBox
+                    alignItems="End"
+                    class="sapUiSmallMarginBottom">
+
+                    
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="GVR Number"/>
+                        <Input
+                            width="300px"
+                            placeholder="Enter GVR Number"
+                            showValueHelp="true"
+                            valueHelpRequest=".onGvrNumberHelp"/>
+                    </VBox>
+
+                    
+                    <VBox>
+                        <Label text="GVR Type"/>
+                        <Input
+                            width="300px"
+                            placeholder="Enter Type"
+                            showValueHelp="true"
+                            valueHelpRequest=".onGvrTypeHelp"/>
+                    </VBox>
+
+                </HBox>
+
+                <VBox class="sapUiSmallMarginBottom">
+                    <Label text="Customer Phone"/>
+                    <Input
+                        width="300px"
+                        placeholder="Enter Mobile"
+                        showValueHelp="true"
+                        valueHelpRequest=".onCustomerPhoneHelp"/>
+                </VBox>
+
+                
+                <Toolbar class="sapUiSmallMarginTop">
+                    <Title text="Items" level="H2"/>
+                </Toolbar>
+
+                
+                <Table
+                    id="gvrTable"
+                    items="{/GVHeaderSet}"
+                    mode="SingleSelectMaster"
+                    growing="true"
+                    selectionChange="onSelectGvr"
+                    growingThreshold="10">
+
+                    <columns>
+                        <Column>
+                            <Text text="GVR Number"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="GVR Type"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="Customer Phone"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem
+                            type="Active"
+                            >
+
+                            <cells>
+                                <Text text="{gv_no}"/>
+                                <Text text="{gvr_type_code}"/>
+                                <Text text="{phone}"/>
+                            </cells>
+
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+
+        
+        <endButton>
+            <Button
+                text="Cancel"
+                press=".onCloseGvrDialog"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

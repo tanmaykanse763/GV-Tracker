@@ -1,0 +1,71 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="campaignDialog"
+        title="Select Campaign"
+        contentWidth="800px"
+        contentHeight="400px"
+        draggable="true"
+        resizable="true">
+
+        <content>
+
+            
+            <Toolbar>
+
+                <SearchField
+                    width="250px"
+                    placeholder="Search Campaign"
+                    liveChange="onCampaignSearch"/>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    text="Go"
+                    type="Emphasized"
+                    press="onCampaignSearch"/>
+
+            </Toolbar>
+
+            
+            <Table
+                id="campaignTable"
+                width="200%"
+                growing="true"
+                growingThreshold="10"
+                height="300px"
+                items="{/MallCampaignSet}">
+
+                <columns>
+                    <Column>
+                        <Text text="List"/>
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem
+                           type="Active" 
+                           press="onSelectCampaign">
+                        <cells>
+                            <Text text="{name}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+
+        </content>
+
+        <buttons>
+
+            <Button
+                text="Close"
+                press="onCloseCampaignDialog"/>
+
+        </buttons>
+
+    </Dialog>
+
+</core:FragmentDefinition>

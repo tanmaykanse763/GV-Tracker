@@ -1,0 +1,210 @@
+<mvc:View
+    controllerName="gvtracker.controller.Return"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page
+        title="Gift Voucher Tracker-Gift Issue to Customer Activity - CREATE Screen"
+    >
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <HBox justifyContent="SpaceBetween">
+                    <VBox width="20%">
+                        <Label text="Shopping Mall :" />
+                        <Text text="8208" />
+                    </VBox>
+
+                    <VBox width="25%">
+                        <Label
+                            text="Customer Mobile :"
+                            required="true"
+                        />
+                        <Input
+                            id="MobileInput"
+                            width="100%"
+                            showValueHelp="true"
+                            valueHelpRequest="onMobileHelp"
+                        />
+                    </VBox>
+
+                    <VBox width="25%">
+                        <Label text="Employee ID / Name :" />
+                        <Input
+                            value="102312"
+                            editable="false"
+                            width="100%"
+                        />
+                    </VBox>
+
+                    <VBox width="20%">
+                        <Label text="GVR Date :" />
+                        <Text text="13/03/2026" />
+                    </VBox>
+                </HBox>
+
+                <HBox class="sapUiSmallMarginTop">
+                    <VBox width="25%">
+                        <Label text="Total Return Items Value :" />
+                        <Text
+                            id="totalReturnValue"
+                            text="0"
+                        />
+                    </VBox>
+                </HBox>
+
+                <VBox class="sapUiSmallMarginTop">
+                    <Label text="Comments :" />
+
+                    <TextArea
+                        width="80%"
+                        rows="2"
+                    />
+                </VBox>
+
+                <HBox
+                    justifyContent="SpaceBetween"
+                    alignItems="Center"
+                    class="sapUiMediumMarginTop"
+                >
+                    <Title
+                        text="Gifts Assigned to Customer"
+                        level="H4"
+                    />
+
+                    <HBox>
+                        <Link
+                            text="Collapse all"
+                            press="onCollapseAll"
+                            class="sapUiTinyMarginEnd"
+                        />
+
+                        <Link
+                            text="Collapse selection"
+                            press="onCollapseSelection"
+                            class="sapUiTinyMarginEnd"
+                        />
+
+                        <Link
+                            text="Expand first level"
+                            press="onExpandFirstLevel"
+                            class="sapUiTinyMarginEnd"
+                        />
+
+                        <Link
+                            text="Expand selection"
+                            press="onExpandSelection"
+                        />
+                    </HBox>
+                </HBox>
+
+                <Table
+                    id="giftReturnTable"
+                    inset="false"
+                    items="{/assignGiftVouchers}"
+                    growing="true"
+                    growingThreshold="20"
+                    width="100%"
+                >
+                    <columns>
+                        <Column>
+                            <Text text="GVR Number" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Campaign" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Issue Date" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Coupon" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Material Name" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Description" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Brand" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Price" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Issue Qty" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Return Qty" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Expiry Date" />
+                        </Column>
+
+                        <Column>
+                            <Text text="Total Gift Items" />
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{gvr_no}" />
+
+                                <Text text="{campaign}" />
+
+                                <Text text="{issueDate}" />
+
+                                <Text text="{coupon}" />
+
+                                <Text text="{material}" />
+
+                                <Text text="{descr}" />
+
+                                <Text text="{brand}" />
+
+                                <Text text="{price}" />
+
+                                <Text text="{issue_quantity}" />
+
+                                <Text text="{return_quantity}" />
+
+                                <Text text="{expDate}" />
+
+                                <Text text="{totalAmount}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+
+                <Button
+                    text="Cancel"
+                    type="Reject"
+                    press="onCancel"
+                />
+
+                <Button
+                    text="Submit"
+                    type="Emphasized"
+                    press="onSubmit"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,192 @@
+{
+  "_version": "1.82.0",
+
+  "sap.app": {
+    "id": "gvtracker",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v2/gv-tracker/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+
+    "rootView": {
+      "viewName": "gvtracker.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+
+    "flexEnabled": true,
+
+    "dependencies": {
+      "minUI5Version": "1.145.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "gvtracker.i18n.i18n"
+        }
+      },
+
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline"
+        }
+      }
+
+    },
+
+    "routing": {
+
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "viewType": "XML",
+        "viewPath": "gvtracker.view",
+        "async": true
+      },
+
+      "routes": [
+
+        {
+          "name": "RouteView1",
+          "pattern": "",
+          "target": "TargetView1"
+        },
+
+        {
+          "name": "RouteView2",
+          "pattern": "create",
+          "target": "TargetView2"
+        },
+
+        {
+          "name": "RouteAddCustomer",
+          "pattern": "AddCustomer",
+          "target": "TargetAddCustomer"
+        },
+
+        {
+          "name": "RouteCustomerBill",
+          "pattern": "CustomerBill",
+          "target": "TargetCustomerBill"
+        },
+
+        {
+          "name": "RouteReturn",
+          "pattern": "Return",
+          "target": "TargetReturn"
+        },
+
+         {
+          "name": "RouteReplacement",
+          "pattern": "Replacement",
+          "target": "TargetReplacement"
+        },
+
+         {
+          "name": "RouteDisplay",
+          "pattern": "Display/{id}",
+          "target": "TargetDisplay"
+        },
+
+        {
+          "name": "RouteBillDetails",
+          "pattern": "BillDetails/{gvr}",
+          "target": "TargetBillDetails"
+        }
+
+
+      ],
+
+      "targets": {
+
+        "TargetView1": {
+          "viewName": "View1",
+          "viewId": "View1"
+        },
+
+        "TargetView2": {
+          "viewName": "View2",
+          "viewId": "View2"
+        },
+
+        "TargetAddCustomer": {
+          "viewName": "AddCustomerProfile",
+          "viewId": "AddCustomerProfile"
+        },
+
+        "TargetCustomerBill": {
+          "viewName": "CustomerBill",
+          "viewId": "CustomerBill"
+        },
+
+        "TargetReturn": {
+          "viewName": "Return",
+          "viewId": "Return"
+        },
+
+        "TargetReplacement": {
+          "viewName": "Replacement",
+          "viewId": "Replacement"
+        },
+
+        "TargetDisplay": {
+          "viewName": "Display",
+          "viewId": "Display"
+        },
+
+        "TargetBillDetails": {
+          "viewName": "BillDetails",
+          "viewId": "BillDetails"
+        }
+
+      }
+
+    }
+
+  }
+}

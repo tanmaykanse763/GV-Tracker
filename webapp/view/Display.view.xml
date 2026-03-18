@@ -1,0 +1,282 @@
+<mvc:View
+    controllerName="gvtracker.controller.Display"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout"
+>
+    <Page title="Gift Voucher Tracker - DISPLAY Screen">
+        <!-- 🔹 Header -->
+        <headerContent>
+            <Button
+                icon="sap-icon://home"
+                text="Home"
+                press="onHomePress"
+            />
+        </headerContent>
+
+        <content>
+            
+            <Panel class="sapUiSmallMargin sapUiResponsiveMargin">
+                <RadioButtonGroup
+                    columns="3"
+                    select="onSelectMode"
+                    class="sapUiSmallMargin"
+                >
+                    <buttons>
+                        <RadioButton
+                            text="Create"
+                            selected="true"
+                        />
+                        <RadioButton text="Return" />
+                        <RadioButton text="Replacement" />
+                    </buttons>
+                </RadioButtonGroup>
+            </Panel>
+
+            <HBox width="100%">
+                <!-- 🔹 LEFT SIDE -->
+                <VBox
+                    width="30%"
+                    class="sapUiSmallMargin sapUiResponsiveMargin"
+                >
+                    <Title text="GVR Numbers" />
+
+                    <SearchField
+                        placeholder="Search by GVR Number"
+                        liveChange="onSearch"
+                        class="sapUiSmallMarginBottom"
+                    />
+
+                    <List
+                        id="gvrList"
+                        items="{/GVHeaderSet}"
+                        mode="SingleSelectMaster"
+                        selectionChange="onSelectGvr"
+                    >
+                        <StandardListItem title="{gv_no}" />
+                    </List>
+                </VBox>
+
+                <!-- 🔹 RIGHT SIDE -->
+                <VBox
+                    width="75%"
+                    class="sapUiSmallMargin"
+                >
+                    <!-- 🔥 GVR DETAILS -->
+                    <Panel
+                        headerText="GVR Details"
+                        class="sapUiSmallMarginBottom"
+                        width="100%"
+                    >
+                        <HBox
+                            justifyContent="SpaceBetween"
+                            class="sapUiSmallMargin"
+                        >
+                            <!-- LEFT -->
+                            <VBox width="30%">
+                                <Label text="GVR Number:" />
+                                <Text text="{gv_no}" />
+
+                                <!-- CREATE -->
+                                <Label
+                                    text="Total Amount:"
+                                    visible="{= ${ui>/mode} === 'create' }"
+                                />
+                                <Text
+                                    text="{assignGiftsTotal_amt}"
+                                    visible="{= ${ui>/mode} === 'create' }"
+                                />
+
+                                <!-- RETURN -->
+                                <Label
+                                    text="Total Return Items Value:"
+                                    visible="{= ${ui>/mode} === 'return' }"
+                                />
+                                <Text
+                                    text="{assignGiftsTotal_amt}"
+                                    visible="{= ${ui>/mode} === 'return' }"
+                                />
+                            </VBox>
+
+                            <!-- MIDDLE -->
+                            <VBox width="30%">
+                                <Label
+                                    text="Customer Type:"
+                                    visible="{= ${ui>/mode} === 'create' }"
+                                />
+                                <Text
+                                    text="{cust_type_code}"
+                                    visible="{= ${ui>/mode} === 'create' }"
+                                />
+
+                                <Label text="Customer Mobile:" />
+                                <Text text="{customer/phone}" />
+
+                                <Label text="Shopping Mall:" />
+                                <Text text="{shoppingMall_plant_code}" />
+                            </VBox>
+
+                            
+                            <VBox width="30%">
+                                <Label text="GVR Date:" />
+                                <Text text="{createdAt}" />
+
+                                <!-- ALWAYS VISIBLE -->
+                                <Label text="Employee Id/Name:" />
+                                <Text text="{employee_code}" />
+
+                                <Label
+                                    text="Campaign:"
+                                    visible="{= ${ui>/mode} === 'create' }"
+                                />
+                                <Text
+                                    text="{campaign_name}"
+                                    visible="{= ${ui>/mode} === 'create' }"
+                                />
+                            </VBox>
+                        </HBox>
+
+                        
+                        <Button
+                            text="View Customer Bill Info"
+                            press="onViewBill"
+                            visible="{= ${ui>/mode} === 'create' }"
+                            class="sapUiSmallMarginTop"
+                        />
+
+                        
+                        <HBox class="sapUiSmallMarginTop">
+                            <Label text="Comments:" />
+                            <Text text="{comment}" />
+                        </HBox>
+                    </Panel>
+
+                    <Panel
+                        headerText="Gift Items list issued to Customer"
+                        visible="{= ${ui>/mode} === 'create' }"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <Table
+                            items="{assignGiftVouchers}"
+                            growing="true"
+                            growingThreshold="5"
+                        >
+                            <columns>
+                                <Column>
+                                    <Text text="Material" />
+                                </Column>
+                                <Column>
+                                    <Text text="Description" />
+                                </Column>
+                                <Column>
+                                    <Text text="Price" />
+                                </Column>
+                                <Column>
+                                    <Text text="Qty" />
+                                </Column>
+                                <Column>
+                                    <Text text="Coupon" />
+                                </Column>
+                                <Column>
+                                    <Text text="Brand" />
+                                </Column>
+                                <Column>
+                                    <Text text="Expiry" />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text text="{giftVoucher/material}" />
+                                        <Text text="{giftVoucher/descr}" />
+                                        <Text text="{giftVoucher/price}" />
+                                        <Text text="{issue_quantity}" />
+                                        <Text text="{giftVoucher/coupon}" />
+                                        <Text text="{giftVoucher/brand}" />
+                                        <Text text="{giftVoucher/expDate}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </Panel>
+
+                    <Panel
+                        headerText="Return Display Table"
+                        visible="{= ${ui>/mode} === 'return' }"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <Table
+                            id="returnTable"
+                            items="{returnGiftVouchers}"
+                           
+                            growing="true"
+                            growingThreshold="5"
+                        >
+                            <columns>
+                                <Column>
+                                    <Text text="Material" />
+                                </Column>
+                                <Column>
+                                    <Text text="Description" />
+                                </Column>
+                                <Column>
+                                    <Text text="Price" />
+                                </Column>
+                                <Column>
+                                    <Text text="Return Qty" />
+                                </Column>
+                                <Column>
+                                    <Text text="Coupon" />
+                                </Column>
+                                <Column>
+                                    <Text text="Brand" />
+                                </Column>
+                                <Column>
+                                    <Text text="Expiry" />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Text
+                                            text="{giftVoucher/material}"
+                                        />
+                                        <Text
+                                            text="{giftVoucher/descr}"
+                                        />
+                                        <Text
+                                            text="{giftVoucher/price}"
+                                        />
+                                        <Text text="{issue_quantity}" />
+                                        <Text
+                                            text="{giftVoucher/coupon}"
+                                        />
+                                        <Text
+                                            text="{giftVoucher/brand}"
+                                        />
+                                        <Text
+                                            text="{giftVoucher/expDate}"
+                                        />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </Panel>
+                </VBox>
+            </HBox>
+        </content>
+
+        <footer>
+            <Toolbar>
+                <ToolbarSpacer />
+                <Button
+                    text="Back"
+                    press="onBack"
+                />
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>
